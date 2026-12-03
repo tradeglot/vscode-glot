@@ -3,21 +3,24 @@
 VS Code extension for Glot: TextMate grammar, language configuration, and a client that starts `glot lsp` (stdio).
 
 ## Commands
-| Task | Command |
-| --- | --- |
+
+| Task                        | Command                                                          |
+| --------------------------- | ---------------------------------------------------------------- |
 | Check before reporting done | `just check` (format, lint, typecheck, tests, repository checks) |
-| Build | `pnpm build` (CommonJS into `out/`, which VS Code loads) |
-| Tests | `pnpm test` (grammar covers all 37 keywords; binary lookup) |
+| Build                       | `pnpm build` (CommonJS into `out/`, which VS Code loads)         |
+| Tests                       | `pnpm test` (grammar covers all 37 keywords; binary lookup)      |
 
 ## Layout
-| Path | Responsibility |
-| --- | --- |
-| `src/extension.ts` | Activation, language client, restart command |
-| `src/server.ts` | `findGlot`: `glot.path`, then `GLOT_BIN`, then PATH |
+
+| Path                            | Responsibility                                                   |
+| ------------------------------- | ---------------------------------------------------------------- |
+| `src/extension.ts`              | Activation, language client, restart command                     |
+| `src/server.ts`                 | `findGlot`: `glot.path`, then `GLOT_BIN`, then PATH              |
 | `syntaxes/glot.tmLanguage.json` | Highlighting; keywords follow grammar 0.3 (`test/keywords.json`) |
-| `language-configuration.json` | Comments, brackets, indentation |
+| `language-configuration.json`   | Comments, brackets, indentation                                  |
 
 ## Rules
+
 - The extension never bundles the Glot engine; it talks only to the separately installed `glot` tool.
 - Keep the keyword list in step with the public grammar when the language changes.
 - Public repository rules: no internal paths, records or plan details (`python3 scripts/check_public.py`).
