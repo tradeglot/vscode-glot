@@ -1,0 +1,90 @@
+{
+  "name": "vscode-glot",
+  "private": true,
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22",
+    "vscode": "^1.95.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p .",
+    "lint": "eslint --quiet .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check --log-level warn .",
+    "test": "vitest run --reporter=dot"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.7",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "@types/vscode": "~1.95.0"
+  },
+  "displayName": "Glot",
+  "description": "Glot trading language support: syntax highlighting and the Glot language server (diagnostics, completion, hover).",
+  "version": "0.0.1",
+  "publisher": "tradeglot",
+  "license": "Apache-2.0",
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onLanguage:glot"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "glot",
+        "aliases": [
+          "Glot"
+        ],
+        "extensions": [
+          ".glot"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "glot",
+        "scopeName": "source.glot",
+        "path": "./syntaxes/glot.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Glot",
+      "properties": {
+        "glot.path": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the glot command line tool. Empty: use GLOT_BIN, then glot on PATH."
+        },
+        "glot.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Trace messages between VS Code and the Glot language server."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "glot.restartServer",
+        "title": "Glot: Restart Language Server"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}
