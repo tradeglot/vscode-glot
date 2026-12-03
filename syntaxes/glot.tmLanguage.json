@@ -1,0 +1,129 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Glot",
+  "scopeName": "source.glot",
+  "fileTypes": ["glot"],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.documentation.glot",
+          "match": "///.*$"
+        },
+        {
+          "name": "comment.line.double-slash.glot",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.glot",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.glot",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.glot",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.glot",
+          "begin": "\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.other.color.glot",
+          "match": "#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?\\b"
+        },
+        {
+          "name": "constant.other.timeframe.glot",
+          "match": "\\b(M1|M3|M5|M15|M30|H1|H4|D1|W1|MN1)\\b"
+        },
+        {
+          "name": "constant.numeric.glot",
+          "match": "\\b[0-9][0-9_]*(\\.[0-9_]+)?([eE][+-]?[0-9]+)?(%|s|m|h|d)?"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.declaration.program.glot",
+          "match": "\\b(glot|indicator|strategy|expert|library)\\b"
+        },
+        {
+          "name": "keyword.control.glot",
+          "match": "\\b(if|else|for|in|while|match|break|continue|return|each|test)\\b"
+        },
+        {
+          "name": "constant.language.glot",
+          "match": "\\b(na|true|false)\\b"
+        },
+        {
+          "name": "keyword.operator.word.glot",
+          "match": "\\b(and|or|not|crosses_over|crosses_under|crosses|is)\\b"
+        },
+        {
+          "name": "storage.type.glot",
+          "match": "\\b(input|let|mut|var|varip|const|fn|struct|enum|class|interface|impl|import|export|use)\\b"
+        },
+        {
+          "name": "keyword.other.context.glot",
+          "match": "\\b(version|as|self|where|risk|on_init|on_tick|on_bar|on_timer|on_trade|on_deinit)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b([A-Za-z_][A-Za-z0-9_]*)(?:\\.([A-Za-z_][A-Za-z0-9_]*))?\\s*(?=\\()",
+          "captures": {
+            "1": {
+              "name": "entity.name.function.glot"
+            },
+            "2": {
+              "name": "entity.name.function.glot"
+            }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "name": "keyword.operator.glot",
+      "match": "\\?\\?|=>|->|\\.\\.=|\\.\\.|==|!=|<=|>=|[-+*/%<>=?:!]"
+    }
+  }
+}
