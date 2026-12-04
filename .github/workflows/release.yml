@@ -1,0 +1,53 @@
+# Packages the extension and publishes it to the VS Code Marketplace and Open VSX.
+# Runs on a v* tag (the tag must equal package.json "version") or by hand.
+# Each publish step is skipped while its secret is not set; the .vsix is always attached as an artifact.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to the stores (otherwise only build the .vsix)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      PUBLISH: ${{ github.event_name == 'push' || inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - name: Tag matches package.json version
+        if: github.event_name == 'push'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "Tag $GITHUB_REF_NAME does not match version $version"; exit 1; }
+      - name: Bundle
+        run: npx -y esbuild@0.28.2 src/extension.ts --bundle --platform=node --format=cjs --target=node20 --external:vscode --minify --outfile=out/extension.js
+      - name: Package
+        run: npx -y @vscode/vsce@4.1.1 package --no-dependencies --out glot.vsix
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glot-vsix
+          path: glot.vsix
+      - name: Publish to VS Code Marketplace
+        if: env.PUBLISH == 'true' && env.VSCE_PAT != ''
+        run: npx -y @vscode/vsce@4.1.1 publish --no-dependencies --packagePath glot.vsix
+      - name: Publish to Open VSX
+        if: env.PUBLISH == 'true' && env.OVSX_PAT != ''
+        run: npx -y ovsx@1.4.0 publish glot.vsix --pat "$OVSX_PAT"
+      - name: Note skipped stores
+        if: env.PUBLISH == 'true' && (env.VSCE_PAT == '' || env.OVSX_PAT == '')
+        run: echo "::notice::A store secret is not set (VSCE_PAT or OVSX_PAT); that store was skipped. See CONTRIBUTING.md, Releases."

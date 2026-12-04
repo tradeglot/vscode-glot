@@ -4,11 +4,12 @@ VS Code extension for Glot: TextMate grammar, language configuration, and a clie
 
 ## Commands
 
-| Task                        | Command                                                          |
-| --------------------------- | ---------------------------------------------------------------- |
-| Check before reporting done | `just check` (format, lint, typecheck, tests, repository checks) |
-| Build                       | `pnpm build` (CommonJS into `out/`, which VS Code loads)         |
-| Tests                       | `pnpm test` (grammar covers all 37 keywords; binary lookup)      |
+| Task                        | Command                                                                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Check before reporting done | `just check` (format, lint, typecheck, tests, repository checks)                                                         |
+| Build                       | `pnpm build` (CommonJS into `out/`, which VS Code loads)                                                                 |
+| Tests                       | `pnpm test` (grammar covers all 37 keywords; binary lookup)                                                              |
+| Release (maintainers)       | push tag `vX.Y.Z` = package.json version; `.github/workflows/release.yml` publishes when `VSCE_PAT` / `OVSX_PAT` are set |
 
 ## Layout
 
