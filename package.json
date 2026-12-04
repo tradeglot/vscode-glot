@@ -29,7 +29,24 @@
   "description": "Glot trading language support: syntax highlighting and the Glot language server (diagnostics, completion, hover).",
   "version": "0.0.1",
   "publisher": "tradeglot",
+  "preview": true,
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tradeglot/vscode-glot"
+  },
+  "homepage": "https://github.com/tradeglot/vscode-glot#readme",
+  "bugs": {
+    "url": "https://github.com/tradeglot/vscode-glot/issues"
+  },
+  "keywords": [
+    "glot",
+    "trading",
+    "algorithmic trading",
+    "pine script",
+    "mql5",
+    "language server"
+  ],
   "categories": [
     "Programming Languages"
   ],

@@ -18,7 +18,7 @@ Glot trading language support for VS Code: syntax highlighting for `.glot` files
 
 <a id="status"></a>
 
-> **Status: planned for a later Glot release, in development.** The extension is not on the Marketplace. The language server comes from the `glot` command line tool, which is not publicly released yet.
+> **Status: preview, in development.** Highlighting works on its own. The language server comes from the `glot` command line tool, which is not publicly released yet, so diagnostics, completion and hover need a local build of it.
 
 ## How it works
 
@@ -35,6 +35,10 @@ just check
 ```
 
 Open this folder in VS Code and press F5 to start an Extension Development Host.
+
+## Release
+
+The [release workflow](.github/workflows/release.yml) bundles the extension, packages a `.vsix` and publishes it to the VS Code Marketplace (publisher `tradeglot`) and Open VSX. It runs when a maintainer pushes a tag `vX.Y.Z` equal to the `version` in `package.json`, or by hand. Each store needs a repository secret: `VSCE_PAT` (Azure DevOps token with the Marketplace Manage scope) and `OVSX_PAT` (Open VSX access token). While a secret is missing, that store is skipped and the `.vsix` is still attached to the run.
 
 License: Apache 2.0. Contributions need a signed [CLA](CLA.md); see [CONTRIBUTING.md](CONTRIBUTING.md). Names and logos: [TRADEMARKS.md](TRADEMARKS.md).
 
